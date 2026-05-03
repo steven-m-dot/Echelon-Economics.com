@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Echelon Economics | Global Macro & Micro Analytics</title>
-  <meta name="description" content="Echelon Economics Consultancy: cutting-edge microeconomics, macroeconomics, cross-continental econometric modeling, impact evaluation, and strategic advisory. Led by Emmanuel Malenga — serving global institutions." />
-  <!-- Fonts & Icons -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <title>Echelon Economics | Global Macro, Micro & Econometrics</title>
+  <meta name="description" content="Echelon Economics Consultancy: advanced microeconomics, macroeconomics, cross-continental econometric modeling, and evidence-based policy advisory. Meet Emmanuel, Steven & Chisomo — dedicated to rigorous data science for development." />
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <!-- Three.js -->
+  <!-- Three.js 3D Background -->
   <script type="importmap">
     {
       "imports": {
@@ -25,11 +25,11 @@
     body {
       font-family: 'Inter', sans-serif;
       background: #ffffff;
-      color: #111827;
+      color: #121826;
       overflow-x: hidden;
       scroll-behavior: smooth;
     }
-    /* 3D canvas background (abstract global network) */
+    /* 3D canvas abstract */
     #bg-canvas {
       position: fixed;
       top: 0;
@@ -38,17 +38,10 @@
       height: 100%;
       z-index: -2;
       pointer-events: none;
-      opacity: 0.3;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      border-radius: 2rem;
-      border: 1px solid rgba(255,255,255,0.6);
-      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      opacity: 0.28;
     }
     .container {
-      max-width: 1300px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 0 2rem;
     }
@@ -58,7 +51,7 @@
       top: 0;
       z-index: 100;
       background: rgba(255,255,255,0.94);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(0,0,0,0.05);
       padding: 0.7rem 0;
     }
@@ -74,7 +67,7 @@
       text-decoration: none;
     }
     .logo-mark {
-      background: linear-gradient(135deg, #0f2c3b, #1f6e6b);
+      background: linear-gradient(135deg, #0F2C3B, #1F6E6B);
       width: 48px;
       height: 48px;
       border-radius: 20px;
@@ -82,14 +75,14 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       color: white;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.1);
     }
     .logo-text h1 {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
-      background: linear-gradient(135deg, #0f2c3b, #1f6e6b);
+      background: linear-gradient(135deg, #0F2C3B, #1F6E6B);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -110,8 +103,8 @@
       color: #1f3a42;
       transition: 0.2s;
     }
-    .nav-list a:hover, .nav-list a.active {
-      color: #1f6e6b;
+    .nav-list a:hover {
+      color: #1F6E6B;
     }
     .mobile-menu-btn {
       display: none;
@@ -123,7 +116,7 @@
     }
     /* hero */
     .hero {
-      padding: 4rem 0 5rem;
+      padding: 4rem 0 3rem;
       position: relative;
     }
     .hero-grid {
@@ -139,18 +132,18 @@
       border-radius: 40px;
       font-size: 0.75rem;
       font-weight: 700;
-      color: #1f6e6b;
-      margin-bottom: 1.2rem;
+      color: #1F6E6B;
+      margin-bottom: 1rem;
     }
     .hero h2 {
-      font-size: 3.2rem;
+      font-size: 3rem;
       font-weight: 800;
       line-height: 1.2;
       letter-spacing: -0.02em;
       margin-bottom: 1rem;
     }
     .gradient-text {
-      background: linear-gradient(120deg, #0f3b42, #289f9a);
+      background: linear-gradient(120deg, #0F3B42, #289F9A);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -177,21 +170,21 @@
       gap: 8px;
     }
     .btn-primary {
-      background: #0f3b42;
+      background: #0F3B42;
       color: white;
       box-shadow: 0 6px 14px rgba(15,59,66,0.2);
     }
     .btn-primary:hover {
-      background: #1f6e6b;
+      background: #1F6E6B;
       transform: translateY(-2px);
     }
     .btn-outline {
       border: 1.5px solid #cbdcd9;
       background: white;
-      color: #0f3b42;
+      color: #0F3B42;
     }
     .btn-outline:hover {
-      border-color: #1f6e6b;
+      border-color: #1F6E6B;
       background: #f0faf9;
     }
     .hero-stats {
@@ -201,24 +194,13 @@
       padding-top: 1rem;
       border-top: 1px solid rgba(0,0,0,0.05);
     }
-    .stat-item strong {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: #0f3b42;
-    }
     .hero-visual {
-      background: rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.8);
       backdrop-filter: blur(8px);
       border-radius: 2rem;
       padding: 1.4rem;
-      box-shadow: 0 25px 40px -18px rgba(0,0,0,0.2);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
       border: 1px solid rgba(255,255,255,0.8);
-    }
-    .contact-highlight {
-      background: linear-gradient(145deg, #effaf9, #ffffff);
-      border-radius: 1.5rem;
-      padding: 1.2rem;
-      margin-top: 1.2rem;
     }
     .services-grid {
       display: grid;
@@ -249,43 +231,58 @@
       justify-content: center;
       border-radius: 18px;
       margin-bottom: 1rem;
-      color: #1f6e6b;
+      color: #1F6E6B;
     }
     .section-title {
       text-align: center;
       font-size: 2.2rem;
       font-weight: 700;
-      margin-bottom: 0.8rem;
+      margin: 2rem 0 0.8rem;
     }
     .section-sub {
       text-align: center;
       max-width: 720px;
-      margin: 0 auto 2.5rem auto;
+      margin: 0 auto 2rem auto;
       color: #4a6a6e;
     }
-    .pillars-flex {
+    .team-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.8rem;
+      gap: 2rem;
       justify-content: center;
+      margin: 2rem 0;
     }
-    .pillar {
+    .team-card {
       background: white;
+      border-radius: 2rem;
+      padding: 2rem;
       flex: 1;
-      min-width: 180px;
-      padding: 1.8rem;
-      border-radius: 1.5rem;
-      text-align: center;
-      border: 1px solid #eef3f1;
+      min-width: 280px;
+      border: 1px solid #e2efec;
       transition: 0.2s;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.02);
     }
-    .pillar i {
-      font-size: 2rem;
-      color: #1f6e6b;
-      margin-bottom: 0.8rem;
+    .team-card h3 {
+      font-size: 1.6rem;
+      margin: 0.5rem 0 0.2rem;
+      color: #0F3B42;
+    }
+    .team-title {
+      font-weight: 600;
+      color: #1F6E6B;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+    .exp-item {
+      margin: 0.8rem 0;
+      padding-left: 0.5rem;
+      border-left: 3px solid #bdd9d4;
+    }
+    .exp-company {
+      font-weight: 700;
     }
     .global-dataset {
-      background: #f4fbf9;
+      background: #F4FBF9;
       border-radius: 2rem;
       padding: 2rem;
       margin: 2rem 0;
@@ -300,6 +297,7 @@
       gap: 2rem;
       justify-content: space-between;
       margin-top: 1rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
     }
     .contact-info-block {
       flex: 1;
@@ -312,43 +310,11 @@
       margin: 1rem 0;
     }
     footer {
-      background: #0a2629;
+      background: #0A2629;
       color: #cddfdc;
       padding: 2rem 0;
       margin-top: 3rem;
       text-align: center;
-    }
-    @media (max-width: 850px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .nav-list {
-        display: none;
-      }
-      .mobile-menu-btn {
-        display: block;
-      }
-      .nav-list.mobile-open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 75px;
-        left: 1rem;
-        right: 1rem;
-        background: white;
-        backdrop-filter: blur(20px);
-        padding: 2rem;
-        border-radius: 2rem;
-        box-shadow: 0 20px 30px rgba(0,0,0,0.1);
-        text-align: center;
-        gap: 1rem;
-        z-index: 200;
-      }
-    }
-    @media (min-width: 851px) {
-      .nav-list {
-        display: flex !important;
-      }
     }
     input, textarea, select {
       width: 100%;
@@ -368,6 +334,34 @@
       text-align: center;
       margin-top: 0.5rem;
     }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-list { display: none; }
+      .mobile-menu-btn { display: block; }
+      .nav-list.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 75px;
+        left: 1rem;
+        right: 1rem;
+        background: white;
+        backdrop-filter: blur(20px);
+        padding: 2rem;
+        border-radius: 2rem;
+        box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        gap: 1rem;
+        z-index: 200;
+        text-align: center;
+      }
+    }
+    @media (min-width: 851px) {
+      .nav-list { display: flex !important; }
+    }
+    hr {
+      margin: 1rem 0;
+      border-color: #e2efec;
+    }
   </style>
 </head>
 <body>
@@ -377,29 +371,31 @@
   <div class="container header-inner">
     <a href="#home" class="logo">
       <div class="logo-mark">EE</div>
-      <div class="logo-text"><h1>Echelon Economics</h1><p>micro · macro · global datasets</p></div>
+      <div class="logo-text"><h1>Echelon Economics</h1><p>micro · macro · global econometrics</p></div>
     </a>
     <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-globe"></i></button>
     <ul class="nav-list" id="navList">
       <li><a href="#home">Home</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#approach">Approach</a></li>
-      <li><a href="#global">Global Analytics</a></li>
+      <li><a href="#global">Global Data</a></li>
+      <li><a href="#team">Our team</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </header>
 
 <main>
+  <!-- Hero without "Consult Emmanuel" CTA front, only neutral intro -->
   <section id="home" class="hero">
     <div class="container hero-grid">
       <div>
         <span class="badge"><i class="fas fa-chart-line"></i> cross‑continental econometrics</span>
-        <h2>Turning <span class="gradient-text">global micro & macro data</span> into strategic foresight</h2>
+        <h2>Advanced <span class="gradient-text">micro & macro intelligence</span> for global decisions</h2>
         <p>Echelon Economics delivers rigorous microeconomic analysis, macroeconomic forecasting, and advanced econometric modelling using datasets from Africa, Asia, Europe, and the Americas. We partner with governments, central banks, and international institutions.</p>
         <div class="btn-group">
-          <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Consult Emmanuel</a>
-          <a href="#services" class="btn btn-outline"><i class="fas fa-chart-simple"></i> Core capabilities</a>
+          <a href="#services" class="btn btn-primary"><i class="fas fa-chart-simple"></i> Core capabilities</a>
+          <a href="#team" class="btn btn-outline"><i class="fas fa-users"></i> Meet the team</a>
         </div>
         <div class="hero-stats">
           <div class="stat-item"><strong>50+</strong><br />Countries analyzed</div>
@@ -408,86 +404,121 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div style="background: linear-gradient(145deg, #dbf0ed, #ffffff); border-radius: 1.5rem; padding: 1.5rem;">
-          <i class="fas fa-user-tie" style="font-size: 2rem; color:#0f3b42;"></i>
-          <h3 style="margin: 0.8rem 0 0.3rem;">Lead Principal</h3>
-          <p style="font-weight: 800; font-size: 1.6rem;">Emmanuel Malenga</p>
-          <p><i class="fas fa-envelope"></i> emalenga22@gmail.com &nbsp;|&nbsp; <i class="fas fa-phone-alt"></i> +265 996 800 079</p>
-          <div class="contact-highlight">
-            <i class="fas fa-share-alt"></i> Direct access for microeconomics, macro policy, and cross-country econometric projects. <br/>
-            <small>Team: Steven Matchaya (+265 998 910 888) & Chisomo Kadaluka (+265 993 386 409)</small>
-          </div>
-        </div>
-        <div style="margin-top: 1rem; text-align:center; font-weight:500;">
-          <i class="fas fa-database"></i> Africa · Asia · Europe · Americas datasets
+        <div style="background: linear-gradient(145deg, #DBF0ED, #ffffff); border-radius: 1.5rem; padding: 1.5rem;">
+          <i class="fas fa-chart-line" style="font-size: 2rem; color:#0F3B42;"></i>
+          <h3 style="margin: 0.8rem 0 0.3rem;">Evidence-based economics</h3>
+          <p>We transform complex data into actionable strategy — using R, Python, Stata, and cutting‑edge econometrics.</p>
+          <div style="margin-top: 1rem; font-size:0.9rem;"><i class="fas fa-database"></i> Datasets from any continent: LSMS, Eurostat, ADB, IDB, national accounts</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Services: micro, macro, econometrics, no poverty -->
-  <section id="services" class="container" style="padding: 3rem 0 4rem;">
+  <!-- Services (micro, macro, econometrics, no poverty) -->
+  <section id="services" class="container" style="padding: 2rem 0 3rem;">
     <h2 class="section-title">Integrated micro & macro intelligence</h2>
-    <p class="section-sub">Advanced analytics across sectors, regions, and policy questions — using Python, R, Stata, Excel and state‑of‑the‑art econometrics.</p>
+    <p class="section-sub">Advanced analytics across sectors and regions — using state‑of‑the‑art econometric methods.</p>
     <div class="services-grid">
       <div class="service-card"><div class="service-icon"><i class="fas fa-chart-line"></i></div><h3>Macroeconomic Forecasting</h3><p>Time‑series, DSGE, structural VAR, fiscal & monetary policy simulation. Scenario analysis for global shocks and regional integration (AfCFTA, EU, ASEAN).</p></div>
-      <div class="service-card"><div class="service-icon"><i class="fas fa-chart-pie"></i></div><h3>Microeconomic Analysis</h3><p>Consumer behavior, market structure, cost‑benefit, labour economics, firm productivity, and behavioral insights using microdata from any continent.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-chart-pie"></i></div><h3>Microeconomic Analysis</h3><p>Consumer behavior, market structure, cost‑benefit, labour economics, firm productivity using microdata from any continent.</p></div>
       <div class="service-card"><div class="service-icon"><i class="fas fa-calculator"></i></div><h3>Econometric Modelling</h3><p>Panel data, IV, diff‑in‑diff, RDD, machine learning for causal inference. Reproducible workflows in R/Python/Stata.</p></div>
-      <div class="service-card"><div class="service-icon"><i class="fas fa-globe-americas"></i></div><h3>Cross‑Continental Data</h3><p>We work with Living Standards Surveys, firm-level census, national accounts, IMF/WEO, World Bank microdata, and harmonized household datasets from Asia, Africa, Latin America and Europe.</p></div>
-      <div class="service-card"><div class="service-icon"><i class="fas fa-file-alt"></i></div><h3>Impact Evaluation & Strategy</h3><p>Policy and program evaluation using quasi-experimental methods. Strategic documents, work plans, and results frameworks for governments and multilaterals.</p></div>
-      <div class="service-card"><div class="service-icon"><i class="fas fa-chalkboard"></i></div><h3>LaTeX & Academic Excellence</h3><p>Professional typesetting, academic papers, high‑impact dashboards, and presentation design for research and boardroom communication.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-globe-americas"></i></div><h3>Cross‑Continental Data</h3><p>Harmonized household surveys, firm census, IMF/WEO, World Bank microdata, and national accounts from Africa, Asia, Latin America and Europe.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-file-alt"></i></div><h3>Impact Evaluation & Strategy</h3><p>Policy and program evaluation, strategic documents, results frameworks for governments and multilaterals.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-chalkboard"></i></div><h3>LaTeX & Academic Excellence</h3><p>Professional typesetting, academic papers, high‑impact dashboards, and presentation design.</p></div>
     </div>
   </section>
 
   <!-- Approach -->
-  <section id="approach" style="background: #F7FCFB; padding: 4rem 0;">
+  <section id="approach" style="background: #F7FCFB; padding: 3rem 0;">
     <div class="container">
-      <h2 class="section-title">Analytical framework</h2>
-      <p class="section-sub">Rigorous, transparent, and actionable across borders.</p>
-      <div class="pillars-flex">
-        <div class="pillar"><i class="fas fa-flask"></i><h3>Evidence‑first</h3><p>Reproducible code, transparent assumptions, open data where possible.</p></div>
-        <div class="pillar"><i class="fas fa-chart-line"></i><h3>Policy relevance</h3><p>Models calibrated to real decisions — fiscal, monetary, trade, industrial.</p></div>
-        <div class="pillar"><i class="fas fa-handshake"></i><h3>Global perspective</h3><p>Local nuance + international comparability using harmonized datasets.</p></div>
-        <div class="pillar"><i class="fas fa-chart-simple"></i><h3>Visual storytelling</h3><p>Dashboards, LaTeX reports, and executive briefs that drive change.</p></div>
+      <h2 class="section-title">Our analytical framework</h2>
+      <p class="section-sub">Rigor, transparency, and global relevance.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;">
+        <div style="background:white; flex:1; min-width:180px; padding:1.5rem; border-radius:1.5rem; text-align:center;"><i class="fas fa-flask" style="font-size:2rem; color:#1F6E6B;"></i><h3>Evidence‑first</h3><p>Reproducible code, transparent assumptions.</p></div>
+        <div style="background:white; flex:1; min-width:180px; padding:1.5rem; border-radius:1.5rem; text-align:center;"><i class="fas fa-chart-line" style="font-size:2rem; color:#1F6E6B;"></i><h3>Policy relevance</h3><p>Models calibrated to real decisions.</p></div>
+        <div style="background:white; flex:1; min-width:180px; padding:1.5rem; border-radius:1.5rem; text-align:center;"><i class="fas fa-handshake" style="font-size:2rem; color:#1F6E6B;"></i><h3>Global perspective</h3><p>Local nuance + international comparability.</p></div>
+        <div style="background:white; flex:1; min-width:180px; padding:1.5rem; border-radius:1.5rem; text-align:center;"><i class="fas fa-chart-simple" style="font-size:2rem; color:#1F6E6B;"></i><h3>Visual storytelling</h3><p>Dashboards, LaTeX reports & briefs.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- global analytics section: datasets from different continents -->
-  <section id="global" class="container" style="padding: 4rem 0;">
+  <!-- Global datasets section -->
+  <section id="global" class="container" style="padding: 3rem 0 2rem;">
     <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
-      <div style="flex:1"><img src="https://placehold.co/600x400/DFF0EE/1f6e6b?text=Global+Micro+Macro+Data" alt="global dashboard" style="width:100%; border-radius: 2rem; box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);"/></div>
+      <div style="flex:1"><img src="https://placehold.co/600x400/DFF0EE/1f6e6b?text=Global+Micro+Macro+Data" alt="global analytics" style="width:100%; border-radius: 2rem; box-shadow: 0 15px 25px -12px rgba(0,0,0,0.1);"/></div>
       <div style="flex:1"><h2 style="font-size: 1.9rem;">Leveraging datasets from any continent</h2>
-      <p>We source, harmonize, and analyze data from Africa (e.g., LSMS, Afrobarometer), Asia (ADB, PovcalNet), Europe (EU-SILC, Eurostat), Americas (World Bank microdata, IDB, US Census). Our micro and macro expertise spans:</p>
+      <p>We source, harmonize, and analyze data from Africa (LSMS, Afrobarometer), Asia (ADB, PovcalNet), Europe (EU-SILC, Eurostat), Americas (World Bank microdata, IDB). Our micro and macro expertise spans:</p>
       <ul style="margin-top:1rem; list-style:none;">
-        <li><i class="fas fa-check-circle" style="color:#1f6e6b;"></i> Household surveys & labor force data</li>
-        <li><i class="fas fa-check-circle" style="color:#1f6e6b;"></i> National accounts, trade, and fiscal indicators</li>
-        <li><i class="fas fa-check-circle" style="color:#1f6e6b;"></i> Firm-level productivity and competition analysis</li>
-        <li><i class="fas fa-check-circle" style="color:#1f6e6b;"></i> High-frequency nowcasting & macroeconomic resilience</li>
+        <li><i class="fas fa-check-circle" style="color:#1F6E6B;"></i> Household surveys & labor force data</li>
+        <li><i class="fas fa-check-circle" style="color:#1F6E6B;"></i> National accounts, trade, and fiscal indicators</li>
+        <li><i class="fas fa-check-circle" style="color:#1F6E6B;"></i> Firm-level productivity and competition analysis</li>
+        <li><i class="fas fa-check-circle" style="color:#1F6E6B;"></i> High-frequency nowcasting & macroeconomic resilience</li>
       </ul>
       </div>
     </div>
     <div class="global-dataset">
-      <i class="fas fa-database" style="font-size: 2rem; color:#1f6e6b;"></i>
-      <p><strong>Current projects include:</strong> cross-country analysis of inflation determinants (EMDEs), firm behaviour after trade shocks (Asia/Africa), and labour market dynamics using panel datasets from 4 continents.</p>
+      <i class="fas fa-database" style="font-size: 2rem; color:#1F6E6B;"></i>
+      <p><strong>Current projects:</strong> cross-country inflation determinants (EMDEs), firm behaviour after trade shocks (Asia/Africa), and labour market dynamics using panel datasets from 4 continents.</p>
     </div>
   </section>
 
-  <!-- Contact: Emmanuel primary, messages reach all three -->
+  <!-- TEAM section: detailed profiles of Emmanuel, Chisomo, Steven (no front consult anymore) -->
+  <section id="team" style="background: #FDFEFE; padding: 3rem 0;">
+    <div class="container">
+      <h2 class="section-title">Meet our team</h2>
+      <p class="section-sub">Quantitative economists & data scientists dedicated to evidence-based development</p>
+      <div class="team-grid">
+        <!-- Emmanuel Card -->
+        <div class="team-card">
+          <i class="fas fa-user-tie" style="font-size: 2.2rem; color:#1F6E6B;"></i>
+          <h3>Emmanuel Malenga</h3>
+          <div class="team-title">Principal Economist & Lead Consultant</div>
+          <p>I am passionate about econometrics and statistics, with a strong interest in applying quantitative methods to issues of sustainable development. My focus is on using rigorous data analysis and econometric modeling to understand economic challenges and inform evidence-based policy decisions. Through my academic training and professional experience, I have developed strong analytical skills that enable me to translate complex data into meaningful insights. I am committed to conducting research that supports sustainable growth, effective resource allocation, and long-term development outcomes.</p>
+          <div class="contact-detail" style="margin-top:0.8rem;"><i class="fas fa-envelope"></i> emalenga22@gmail.com</div>
+          <div class="contact-detail"><i class="fas fa-phone-alt"></i> +265 996 800 079</div>
+        </div>
+        <!-- Chisomo Card with detailed experience -->
+        <div class="team-card">
+          <i class="fas fa-chart-line" style="font-size: 2.2rem; color:#1F6E6B;"></i>
+          <h3>Chisomo Kadaluka</h3>
+          <div class="team-title">Investment Associate & Research Economist</div>
+          <div class="exp-item"><span class="exp-company">Bridgepath Capital</span> — Investment Associate (Full-time)<br/>Feb 2026 – Present · Preparation of weekly, monthly and annual Economic Reports. Financial analysis, valuation, and listed equity analysis.</div>
+          <div class="exp-item"><span class="exp-company">Institute for Prosperity and Education (iPE)</span> — Volunteer Research Assistant (Oct 2024 – Dec 2025)</div>
+          <div class="exp-item"><span class="exp-company">Ministry of Finance (Population & Development Unit)</span> — Economist Intern (Jun 2025 – Nov 2025)</div>
+          <div class="exp-item"><span class="exp-company">Ministry of Health (Health Financing Division)</span> — Intern (Jun 2024 – Sep 2024)</div>
+          <div class="exp-item"><span class="exp-company">Ministry of Finance (Economic Planning)</span> — Intern (Jan 2024 – Mar 2024)</div>
+          <p><strong>Education:</strong> B.A. Development Economics, University of Malawi (Strong Credit). Skills: STATA, Excel, financial analysis, policy development.</p>
+          <div class="contact-detail"><i class="fas fa-envelope"></i> kadalukachisomo@gmail.com</div>
+          <div class="contact-detail"><i class="fas fa-phone-alt"></i> +265 993 386 409</div>
+        </div>
+        <!-- Steven Card -->
+        <div class="team-card">
+          <i class="fas fa-chart-simple" style="font-size: 2.2rem; color:#1F6E6B;"></i>
+          <h3>Steven Matchaya</h3>
+          <div class="team-title">Senior Econometrician & Policy Analyst</div>
+          <p>I am passionate about applied econometrics, research, and labour economics, with a strong interest in economic growth of developing nations. My focus is on understanding how developing countries like Malawi can apply Eastern Economics to accelerate development. Through my studies and professional experience in the public sector, I have developed a keen analytical approach, utilizing econometric methods and programs to uncover insights and drive data-driven decision-making. I am committed to exploring how economic theories can be applied in real-world scenarios, particularly in the context of economic growth and financial systems. My goal is to contribute to research that informs Eastern economics and policies, fostering sustainable economic development.</p>
+          <div class="contact-detail"><i class="fas fa-envelope"></i> stevenmatchaya@yahoo.com</div>
+          <div class="contact-detail"><i class="fas fa-phone-alt"></i> +265 998 910 888</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact section (all three together) messages reach all -->
   <section id="contact" class="container" style="padding: 2rem 0 5rem;">
-    <h2 class="section-title">Connect with our team</h2>
-    <p class="section-sub">Primary: Emmanuel Malenga — or use the group contact form that reaches Steven & Chisomo simultaneously.</p>
+    <h2 class="section-title">Let’s collaborate</h2>
+    <p class="section-sub">Reach out to the team — we respond within 24 hours.</p>
     <div class="contact-modern">
       <div class="contact-info-block">
-        <h3><i class="fas fa-user-circle"></i> Emmanuel Malenga</h3>
-        <div class="contact-detail"><i class="fas fa-envelope"></i> <div><strong>emalenga22@gmail.com</strong><br />Direct inquiries</div></div>
-        <div class="contact-detail"><i class="fas fa-phone-alt"></i> <div>+265 996 800 079 <br />(WhatsApp & calls)</div></div>
+        <h3><i class="fas fa-users"></i> Contact details</h3>
+        <div class="contact-detail"><i class="fas fa-user"></i> <strong>Emmanuel Malenga</strong> — +265 996 800 079 / emalenga22@gmail.com</div>
+        <div class="contact-detail"><i class="fas fa-user"></i> <strong>Steven Matchaya</strong> — +265 998 910 888 / stevenmatchaya@yahoo.com</div>
+        <div class="contact-detail"><i class="fas fa-user"></i> <strong>Chisomo Kadaluka</strong> — +265 993 386 409 / kadalukachisomo@gmail.com</div>
         <hr />
-        <p><i class="fas fa-users"></i> <strong>Team colleagues:</strong><br />Steven Matchaya: stevenmatchaya@yahoo.com | +265 998 910 888<br />Chisomo Kadaluka: kadalukachisomo@gmail.com | +265 993 386 409</p>
-        <p class="form-note" style="margin-top:1rem;"><i class="fas fa-info-circle"></i> For joint engagement, fill the form — it will be sent to all three.</p>
+        <p><i class="fas fa-globe"></i> Based in Lilongwe, Malawi — serving global partners through remote & on‑site advisory.</p>
       </div>
-      <div class="contact-info-block" style="background: white; border-radius: 1.8rem; padding: 1.5rem; box-shadow: 0 10px 20px rgba(0,0,0,0.02);">
-        <h3><i class="fas fa-share-alt"></i> Message all principals</h3>
+      <div class="contact-info-block" style="background: white; border-radius: 1.8rem; padding: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.02);">
+        <h3><i class="fas fa-share-alt"></i> Send a message to all three</h3>
         <form id="groupContactForm">
           <input type="text" placeholder="Full name" id="groupName" required />
           <input type="email" placeholder="Your email" id="groupEmail" required />
@@ -495,13 +526,13 @@
             <option>Microeconomic analysis / firm data</option>
             <option>Macro forecasting / policy simulation</option>
             <option>Econometric modeling / impact evaluation</option>
-            <option>Strategic planning / documentation (LaTeX)</option>
+            <option>Strategic planning / LaTeX documentation</option>
             <option>Cross-continental dataset advisory</option>
           </select>
-          <textarea rows="3" placeholder="Describe your project, region, and dataset needs..." id="groupMsg"></textarea>
+          <textarea rows="3" placeholder="Describe your project, region, and data needs..." id="groupMsg"></textarea>
           <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Send to Emmanuel, Steven & Chisomo</button>
         </form>
-        <p class="form-note">* This demo forwards to all three contacts. For immediate response, call Emmanuel directly.</p>
+        <p class="form-note">* Your message is shared with the whole team. We’ll reply within 24h.</p>
       </div>
     </div>
   </section>
@@ -510,11 +541,11 @@
 <footer>
   <div class="container">
     <p><strong>Echelon Economics Consultancy</strong> — microeconomics, macroeconomics & cross‑continental econometrics</p>
-    <p>Lead: Emmanuel Malenga | +265 996 800 079 | emalenga22@gmail.com</p>
     <p>© 2026 Echelon Economics — evidence for global development & policy resilience</p>
   </div>
 </footer>
 
+<!-- Three.js 3D background script -->
 <script type="module">
   import * as THREE from 'three';
   const canvas = document.getElementById('bg-canvas');
@@ -524,47 +555,33 @@
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(window.devicePixelRatio);
   
-  // global network style
-  const groupGeo = new THREE.IcosahedronGeometry(1.2, 1);
-  const matWire = new THREE.MeshStandardMaterial({ color: 0x1f6e6b, wireframe: true, transparent: true, opacity: 0.4 });
-  const core = new THREE.Mesh(groupGeo, matWire);
-  scene.add(core);
+  const coreGeo = new THREE.IcosahedronGeometry(1.3, 1);
+  const wireMat = new THREE.MeshStandardMaterial({ color: 0x1f6e6b, wireframe: true, transparent: true, opacity: 0.35 });
+  const coreMesh = new THREE.Mesh(coreGeo, wireMat);
+  scene.add(coreMesh);
   
-  const points = [];
-  const linesMat = new THREE.LineBasicMaterial({ color: 0x289f9a });
-  for (let i = 0; i < 60; i++) {
-    const radius = 2.2;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    const x = radius * Math.sin(phi) * Math.cos(theta);
-    const y = radius * Math.sin(phi) * Math.sin(theta);
-    const z = radius * Math.cos(phi);
-    points.push(new THREE.Vector3(x, y, z));
-    const sphereMarker = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 6), new THREE.MeshStandardMaterial({ color: 0x8bc9c4 }));
-    sphereMarker.position.set(x, y, z);
-    scene.add(sphereMarker);
+  const starCount = 900;
+  const starPositions = new Float32Array(starCount * 3);
+  for (let i = 0; i < starCount; i++) {
+    starPositions[i*3] = (Math.random() - 0.5) * 200;
+    starPositions[i*3+1] = (Math.random() - 0.5) * 100;
+    starPositions[i*3+2] = (Math.random() - 0.5) * 70 - 30;
   }
-  const starField = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: 0x7fb3ae, size: 0.08 }));
-  const starPos = [];
-  for (let i = 0; i < 800; i++) {
-    starPos.push((Math.random() - 0.5) * 200);
-    starPos.push((Math.random() - 0.5) * 100);
-    starPos.push((Math.random() - 0.5) * 80 - 40);
-  }
-  starField.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(starPos), 3));
+  const starField = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: 0x7fb3ae, size: 0.06 }));
+  starField.geometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
   scene.add(starField);
   
-  const light = new THREE.DirectionalLight(0xffffff, 0.9);
-  light.position.set(2, 5, 3);
+  const light = new THREE.DirectionalLight(0xffffff, 0.8);
+  light.position.set(2, 3, 4);
   scene.add(light);
   scene.add(new THREE.AmbientLight(0x404060));
-  camera.position.z = 5.5;
+  camera.position.z = 5.8;
   camera.position.y = 1.2;
   
   function animate() {
     requestAnimationFrame(animate);
-    core.rotation.x += 0.002;
-    core.rotation.y += 0.003;
+    coreMesh.rotation.x += 0.002;
+    coreMesh.rotation.y += 0.003;
     starField.rotation.y += 0.0003;
     renderer.render(scene, camera);
   }
@@ -577,22 +594,21 @@
 </script>
 
 <script>
-  const mobileBtn = document.getElementById('mobileMenuBtn');
-  const nav = document.getElementById('navList');
-  if(mobileBtn) mobileBtn.addEventListener('click', () => nav.classList.toggle('mobile-open'));
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const navList = document.getElementById('navList');
+  if(menuBtn) menuBtn.addEventListener('click', () => navList.classList.toggle('mobile-open'));
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
       const target = document.querySelector(this.getAttribute('href'));
-      if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); nav.classList.remove('mobile-open'); }
+      if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); navList.classList.remove('mobile-open'); }
     });
   });
-  // group contact form - message to all three
   const groupForm = document.getElementById('groupContactForm');
   if(groupForm) {
     groupForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('groupName')?.value || 'client';
-      alert(`✅ ${name}, your message has been sent to Emmanuel Malenga (emalenga22@gmail.com), Steven Matchaya (stevenmatchaya@yahoo.com) & Chisomo Kadaluka (kadalukachisomo@gmail.com). They will respond within 24h. For urgent: +265 996 800 079.`);
+      alert(`✅ ${name}, your message has been sent to Emmanuel (emalenga22@gmail.com), Steven (stevenmatchaya@yahoo.com) & Chisomo (kadalukachisomo@gmail.com). They will respond within 24h.`);
       groupForm.reset();
     });
   }
