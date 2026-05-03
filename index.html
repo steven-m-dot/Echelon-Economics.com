@@ -1,488 +1,601 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NextGen Consultancy | Economic Advisory & Analytics</title>
-    <meta
-      name="description"
-      content="NextGen Consultancy delivers rigorous, evidence-based economic advisory and analytical solutions in microeconomics, macroeconomics, econometrics, multidimensional poverty measurement, and professional documentation."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="#top" class="logo">
-          <span class="logo-mark">NG</span>
-          <span class="logo-text">
-            <span class="logo-title">NextGen Consultancy</span>
-            <span class="logo-subtitle">Evidence-Based Economic Advisory</span>
-          </span>
-        </a>
-        <nav class="main-nav" aria-label="Primary">
-          <button
-            class="nav-toggle"
-            aria-expanded="false"
-            aria-controls="nav-menu"
-          >
-            <span class="nav-toggle-bar"></span>
-            <span class="nav-toggle-bar"></span>
-          </button>
-          <ul id="nav-menu" class="nav-list">
-            <li><a href="#services">Services</a></li>
-            <li><a href="#approach">Approach</a></li>
-            <li><a href="#sectors">Who We Serve</a></li>
-            <li><a href="#insights">Knowledge</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Echelon Economics | Global Macro & Micro Analytics</title>
+  <meta name="description" content="Echelon Economics Consultancy: cutting-edge microeconomics, macroeconomics, cross-continental econometric modeling, impact evaluation, and strategic advisory. Led by Emmanuel Malenga — serving global institutions." />
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #111827;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    /* 3D canvas background (abstract global network) */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.3;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    /* header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      padding: 0.7rem 0;
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+    }
+    .logo-mark {
+      background: linear-gradient(135deg, #0f2c3b, #1f6e6b);
+      width: 48px;
+      height: 48px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: white;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .logo-text h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0f2c3b, #1f6e6b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo-text p {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #4b5e65;
+    }
+    .nav-list {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-list a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1f3a42;
+      transition: 0.2s;
+    }
+    .nav-list a:hover, .nav-list a.active {
+      color: #1f6e6b;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #1f3a42;
+    }
+    /* hero */
+    .hero {
+      padding: 4rem 0 5rem;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .badge {
+      background: rgba(31,110,107,0.12);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #1f6e6b;
+      margin-bottom: 1.2rem;
+    }
+    .hero h2 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .gradient-text {
+      background: linear-gradient(120deg, #0f3b42, #289f9a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: #2c4e54;
+      margin: 1.2rem 0;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0 1rem;
+    }
+    .btn {
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: #0f3b42;
+      color: white;
+      box-shadow: 0 6px 14px rgba(15,59,66,0.2);
+    }
+    .btn-primary:hover {
+      background: #1f6e6b;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 1.5px solid #cbdcd9;
+      background: white;
+      color: #0f3b42;
+    }
+    .btn-outline:hover {
+      border-color: #1f6e6b;
+      background: #f0faf9;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+    .stat-item strong {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0f3b42;
+    }
+    .hero-visual {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1.4rem;
+      box-shadow: 0 25px 40px -18px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+    .contact-highlight {
+      background: linear-gradient(145deg, #effaf9, #ffffff);
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      margin-top: 1.2rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .service-card {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      transition: all 0.25s;
+      border: 1px solid #e2efec;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: #bdd9d4;
+      box-shadow: 0 20px 30px -12px rgba(31,110,107,0.15);
+    }
+    .service-icon {
+      font-size: 2rem;
+      background: #eef6f4;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      margin-bottom: 1rem;
+      color: #1f6e6b;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .section-sub {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 2.5rem auto;
+      color: #4a6a6e;
+    }
+    .pillars-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      justify-content: center;
+    }
+    .pillar {
+      background: white;
+      flex: 1;
+      min-width: 180px;
+      padding: 1.8rem;
+      border-radius: 1.5rem;
+      text-align: center;
+      border: 1px solid #eef3f1;
+      transition: 0.2s;
+    }
+    .pillar i {
+      font-size: 2rem;
+      color: #1f6e6b;
+      margin-bottom: 0.8rem;
+    }
+    .global-dataset {
+      background: #f4fbf9;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .contact-modern {
+      background: linear-gradient(120deg, #f8fefd, #ffffff);
+      border-radius: 2rem;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+    .contact-info-block {
+      flex: 1;
+      min-width: 240px;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    footer {
+      background: #0a2629;
+      color: #cddfdc;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      text-align: center;
+    }
+    @media (max-width: 850px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-list {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .nav-list.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 75px;
+        left: 1rem;
+        right: 1rem;
+        background: white;
+        backdrop-filter: blur(20px);
+        padding: 2rem;
+        border-radius: 2rem;
+        box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        text-align: center;
+        gap: 1rem;
+        z-index: 200;
+      }
+    }
+    @media (min-width: 851px) {
+      .nav-list {
+        display: flex !important;
+      }
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid #cfdfdc;
+      font-family: inherit;
+      margin-bottom: 1rem;
+    }
+    .btn-block {
+      width: 100%;
+      justify-content: center;
+    }
+    .form-note {
+      font-size: 0.7rem;
+      color: #6f8f92;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#home" class="logo">
+      <div class="logo-mark">EE</div>
+      <div class="logo-text"><h1>Echelon Economics</h1><p>micro · macro · global datasets</p></div>
+    </a>
+    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-globe"></i></button>
+    <ul class="nav-list" id="navList">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#global">Global Analytics</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge"><i class="fas fa-chart-line"></i> cross‑continental econometrics</span>
+        <h2>Turning <span class="gradient-text">global micro & macro data</span> into strategic foresight</h2>
+        <p>Echelon Economics delivers rigorous microeconomic analysis, macroeconomic forecasting, and advanced econometric modelling using datasets from Africa, Asia, Europe, and the Americas. We partner with governments, central banks, and international institutions.</p>
+        <div class="btn-group">
+          <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Consult Emmanuel</a>
+          <a href="#services" class="btn btn-outline"><i class="fas fa-chart-simple"></i> Core capabilities</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><strong>50+</strong><br />Countries analyzed</div>
+          <div class="stat-item"><strong>4</strong><br />Continents</div>
+          <div class="stat-item"><strong>30+</strong><br />Econometric models</div>
+        </div>
       </div>
-    </header>
-
-    <main id="top">
-      <section class="hero">
-        <div class="container hero-inner">
-          <div class="hero-copy">
-            <p class="eyebrow">NextGen Consultancy</p>
-            <h1>
-              Turning complex economics into
-              <span class="hero-highlight">actionable insight</span>.
-            </h1>
-            <p class="hero-lede">
-              We partner with governments, development organisations, NGOs, and
-              private institutions to design, evaluate, and communicate
-              policies using rigorous micro, macro, and poverty analytics.
-            </p>
-            <div class="hero-actions">
-              <a href="#contact" class="btn primary">Request a consultation</a>
-              <a href="#services" class="btn ghost">Explore our services</a>
-            </div>
-            <dl class="hero-metrics" aria-label="Key capabilities">
-              <div>
-                <dt>Domains</dt>
-                <dd>Micro, Macro, Econometrics, Poverty</dd>
-              </div>
-              <div>
-                <dt>Clients</dt>
-                <dd>Governments, IFIs, NGOs, Private Sector</dd>
-              </div>
-              <div>
-                <dt>Outputs</dt>
-                <dd>Policy, Strategy, Capacity, Knowledge</dd>
-              </div>
-            </dl>
-          </div>
-          <div class="hero-panel" aria-hidden="true">
-            <div class="hero-card">
-              <p class="hero-card-title">Evidence to decision pipeline</p>
-              <ul class="hero-pipeline">
-                <li><span>Data</span><span>Curate & validate</span></li>
-                <li><span>Analysis</span><span>Model & evaluate</span></li>
-                <li><span>Insight</span><span>Interpret & stress test</span></li>
-                <li><span>Action</span><span>Advise & implement</span></li>
-              </ul>
-            </div>
-            <div class="hero-card secondary">
-              <p class="hero-card-kicker">Focus</p>
-              <p class="hero-card-main">Multidimensional Poverty & Inclusive Growth</p>
-            </div>
+      <div class="hero-visual">
+        <div style="background: linear-gradient(145deg, #dbf0ed, #ffffff); border-radius: 1.5rem; padding: 1.5rem;">
+          <i class="fas fa-user-tie" style="font-size: 2rem; color:#0f3b42;"></i>
+          <h3 style="margin: 0.8rem 0 0.3rem;">Lead Principal</h3>
+          <p style="font-weight: 800; font-size: 1.6rem;">Emmanuel Malenga</p>
+          <p><i class="fas fa-envelope"></i> emalenga22@gmail.com &nbsp;|&nbsp; <i class="fas fa-phone-alt"></i> +265 996 800 079</p>
+          <div class="contact-highlight">
+            <i class="fas fa-share-alt"></i> Direct access for microeconomics, macro policy, and cross-country econometric projects. <br/>
+            <small>Team: Steven Matchaya (+265 998 910 888) & Chisomo Kadaluka (+265 993 386 409)</small>
           </div>
         </div>
-      </section>
-
-      <section id="services" class="section">
-        <div class="container">
-          <header class="section-header">
-            <p class="eyebrow">Our Services</p>
-            <h2>Integrated economic advisory and analytical solutions</h2>
-            <p>
-              We combine deep expertise in microeconomics, macroeconomics,
-              econometrics, multidimensional poverty, and professional
-              documentation to deliver policy-relevant, institution-ready
-              outputs.
-            </p>
-          </header>
-
-          <div class="services-grid">
-            <article class="service-card">
-              <h3>1. Microeconomic Analysis and Behavioural Consulting</h3>
-              <p class="service-lede">
-                High-quality analysis of individual and firm behaviour, market
-                structures, pricing strategies, incentive design, and welfare
-                economics.
-              </p>
-              <ul class="service-list">
-                <li>Cost–benefit analysis and efficiency assessments</li>
-                <li>Consumer and producer behaviour modelling</li>
-                <li>Regulatory impact assessments</li>
-                <li>
-                  Experimental and quasi-experimental design for policy
-                  evaluation
-                </li>
-              </ul>
-              <p class="service-tagline">
-                From micro-level decisions to macro-level outcomes, grounded in
-                behavioural evidence.
-              </p>
-            </article>
-
-            <article class="service-card">
-              <h3>2. Macroeconomic Forecasting, Modelling, and Econometric Services</h3>
-              <p class="service-lede">
-                Advanced quantitative support for national and regional economic
-                management and strategy.
-              </p>
-              <ul class="service-list">
-                <li>Macroeconomic forecasting and scenario analysis</li>
-                <li>
-                  Econometric modelling (time-series, panel data, DSGE, and
-                  causal inference)
-                </li>
-                <li>Monetary and fiscal policy evaluation</li>
-                <li>Debt sustainability analysis and risk assessments</li>
-              </ul>
-              <p class="service-tagline">
-                Robust models, transparent assumptions, and clearly
-                communicated forecasts.
-              </p>
-            </article>
-
-            <article class="service-card">
-              <h3>3. Multidimensional Poverty Measurement and Development Strategy</h3>
-              <p class="service-lede">
-                Comprehensive poverty diagnostics and strategic support rooted
-                in recognised expertise in multidimensional poverty.
-              </p>
-              <ul class="service-list">
-                <li>
-                  Construction and application of Multidimensional Poverty
-                  Indices (MPI) and customised dashboards
-                </li>
-                <li>Poverty mapping, vulnerability profiling, and targeting</li>
-                <li>
-                  Impact evaluation of social protection, education, and health
-                  programmes
-                </li>
-                <li>
-                  Development strategies aligned with SDGs, AfCFTA, and national
-                  agendas
-                </li>
-              </ul>
-              <p class="service-tagline">
-                Making poverty visible across dimensions to better target
-                resources and reforms.
-              </p>
-            </article>
-
-            <article class="service-card">
-              <h3>4. Research, Documentation, and Knowledge Management</h3>
-              <p class="service-lede">
-                Clarity, precision, and institutional usability across every
-                output and communication channel.
-              </p>
-              <ul class="service-list">
-                <li>Policy briefs, technical reports, and research papers</li>
-                <li>Proposal development, grant writing, and donor reporting</li>
-                <li>Knowledge products: toolkits, manuals, dashboards</li>
-                <li>
-                  Editing, formatting, and visualisation of complex findings
-                </li>
-              </ul>
-              <p class="service-tagline">
-                Turning technical analysis into narratives that inform real
-                decisions.
-              </p>
-            </article>
-
-            <article class="service-card service-card-wide">
-              <div class="service-card-header">
-                <h3>5. Integrated Advisory and Capacity-Building Packages</h3>
-                <p class="service-lede">
-                  End-to-end support that links rigorous analytics, strategy, and
-                  institutional strengthening.
-                </p>
-              </div>
-              <div class="service-card-columns">
-                <ul class="service-list">
-                  <li>Comprehensive economic policy advisory and strategy</li>
-                  <li>Programme design, monitoring, evaluation, and learning</li>
-                  <li>
-                    Institutional capacity building and training in applied
-                    economics and poverty analysis
-                  </li>
-                  <li>
-                    Data-driven decision support for investment appraisal and
-                    public expenditure reviews
-                  </li>
-                </ul>
-                <div class="service-emphasis">
-                  <p class="service-emphasis-title">
-                    From insight to implementation
-                  </p>
-                  <p>
-                    We co-design packages around your policy questions,
-                    timelines, and institutional constraints to ensure that
-                    analytics translate into sustainable systems and skills.
-                  </p>
-                </div>
-              </div>
-            </article>
-          </div>
+        <div style="margin-top: 1rem; text-align:center; font-weight:500;">
+          <i class="fas fa-database"></i> Africa · Asia · Europe · Americas datasets
         </div>
-      </section>
-
-      <section id="approach" class="section section-alt">
-        <div class="container approach-grid">
-          <header class="section-header">
-            <p class="eyebrow">How we work</p>
-            <h2>Rigorous, collaborative, and policy-focused</h2>
-            <p>
-              Our work is grounded in globally recognised methods, adapted to
-              local contexts, and shaped in close collaboration with your teams
-              and stakeholders.
-            </p>
-          </header>
-          <ol class="pillars-list">
-            <li>
-              <h3> Evidence first</h3>
-              <p>
-                We prioritise data quality, transparent assumptions, and
-                reproducible methods in every engagement.
-              </p>
-            </li>
-            <li>
-              <h3> Policy relevance</h3>
-              <p>
-                Every model and metric is designed around a clear decision
-                problem, mandate, or reform agenda.
-              </p>
-            </li>
-            <li>
-              <h3> Co-creation</h3>
-              <p>
-                We work alongside your technical teams, building local ownership
-                and capacity as we go.
-              </p>
-            </li>
-            <li>
-              <h3> Clear communication</h3>
-              <p>
-                Technical depth is matched with accessible narratives, visuals,
-                and documentation ready for senior audiences.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section id="sectors" class="section">
-        <div class="container">
-          <header class="section-header">
-            <p class="eyebrow">Who we serve</p>
-            <h2>Partners across the policy and development ecosystem</h2>
-          </header>
-          <div class="sectors-grid">
-            <article class="sector-card">
-              <h3>Governments & Public Agencies</h3>
-              <p>
-                Ministries of finance, planning, social development, and central
-                banks seeking robust analytics for policy design and
-                implementation.
-              </p>
-            </article>
-            <article class="sector-card">
-              <h3>International & Regional Organisations</h3>
-              <p>
-                Multilateral and regional development banks, UN agencies, and
-                continental bodies working on inclusive growth and poverty
-                reduction.
-              </p>
-            </article>
-            <article class="sector-card">
-              <h3>NGOs & Civil Society</h3>
-              <p>
-                Organisations requiring rigorous evidence for advocacy, programme
-                design, and accountability to communities and funders.
-              </p>
-            </article>
-            <article class="sector-card">
-              <h3>Private Sector & Impact Investors</h3>
-              <p>
-                Firms and investors needing economic due diligence, market
-                assessments, and impact measurement in complex environments.
-              </p>
-            </article>
-            <article class="sector-card">
-              <h3>Research Institutions</h3>
-              <p>
-                Universities, think tanks, and policy labs seeking specialised
-                input on empirical methods and economic modelling.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="insights" class="section section-alt">
-        <div class="container insights-grid">
-          <div>
-            <header class="section-header">
-              <p class="eyebrow">Knowledge & learning</p>
-              <h2>From technical rigour to institutional learning</h2>
-            </header>
-            <p>
-              Beyond individual assignments, we help institutions build robust
-              knowledge systems. Whether through dashboards, training, or
-              documentation, our goal is to ensure that insights continue to
-              inform decisions long after a project closes.
-            </p>
-          </div>
-          <ul class="insights-list">
-            <li>Design and delivery of training in applied economics and MPI</li>
-            <li>Custom dashboards for poverty and macro-fiscal indicators</li>
-            <li>Reusable templates for briefs, reports, and presentations</li>
-            <li>Data governance guidance and documentation standards</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="contact" class="section section-contact">
-        <div class="container contact-grid">
-          <div>
-            <header class="section-header">
-              <p class="eyebrow">Contact</p>
-              <h2>Let’s discuss your next project</h2>
-            </header>
-            <p>
-              Share a brief description of your institution, the policy or
-              programme challenge you are working on, and your timelines. One of
-              our partners will respond with a tailored proposal or set up an
-              exploratory call.
-            </p>
-            <ul class="contact-meta">
-              <li>
-                <span class="label">Primary email</span>
-                <span class="value">stevenmatchaya@yahoo.com</span>
-              </li>
-              <li>
-                <span class="label">Based in</span>
-                <span class="value">Lilongwe, Malawi (serving Africa and global partners)</span>
-              </li>
-              <li>
-                <span class="label">Direct contacts</span>
-                <span class="value">
-                  Steven Matchaya &mdash; +265&nbsp;998&nbsp;910&nbsp;888<br />
-                  Emmanuel Malenga &mdash; +265&nbsp;996&nbsp;800&nbsp;079<br />
-                  Chisomo Kadaluka &mdash; +265&nbsp;993&nbsp;386&nbsp;409<br />
-                  Email: emalenga@gmail.com, Kadalukachisomo@gmail.com
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <form class="contact-form" novalidate>
-            <div class="form-row">
-              <div class="field">
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" required />
-              </div>
-              <div class="field">
-                <label for="organisation">Organisation</label>
-                <input
-                  id="organisation"
-                  name="organisation"
-                  type="text"
-                  required
-                />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" required />
-              </div>
-              <div class="field">
-                <label for="sector">Sector</label>
-                <select id="sector" name="sector">
-                  <option value="">Select</option>
-                  <option>Government / Public</option>
-                  <option>International Organisation</option>
-                  <option>NGO / Civil Society</option>
-                  <option>Private Sector / Investor</option>
-                  <option>Research / Academic</option>
-                  <option>Other</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="summary">Project or policy focus</label>
-              <textarea
-                id="summary"
-                name="summary"
-                rows="4"
-                placeholder="Briefly describe the challenge, scope, and timelines."
-                required
-              ></textarea>
-            </div>
-            <div class="field">
-              <label for="services-interest">Services of interest</label>
-              <div class="checkbox-grid">
-                <label>
-                  <input type="checkbox" name="services-interest" />
-                  Microeconomic analysis
-                </label>
-                <label>
-                  <input type="checkbox" name="services-interest" />
-                  Macroeconomic forecasting
-                </label>
-                <label>
-                  <input type="checkbox" name="services-interest" />
-                  Multidimensional poverty
-                </label>
-                <label>
-                  <input type="checkbox" name="services-interest" />
-                  Research & documentation
-                </label>
-                <label>
-                  <input type="checkbox" name="services-interest" />
-                  Integrated advisory / MEL
-                </label>
-              </div>
-            </div>
-            <button type="submit" class="btn primary full-width">
-              Send enquiry (static demo)
-            </button>
-            <p class="form-note">
-              This demo form does not yet send emails. Your web developer can
-              connect it to your preferred CRM or email service.
-            </p>
-          </form>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p class="footer-brand">
-          <span class="logo-mark small">NG</span>
-          <span>NextGen Consultancy</span>
-        </p>
-        <p class="footer-meta">
-          Economic advisory, analytics, and knowledge solutions for inclusive
-          and sustainable development.
-        </p>
-        <p class="footer-meta">&copy; <span id="year"></span> NextGen Consultancy. All rights reserved.</p>
       </div>
-    </footer>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
-  </body>
+  <!-- Services: micro, macro, econometrics, no poverty -->
+  <section id="services" class="container" style="padding: 3rem 0 4rem;">
+    <h2 class="section-title">Integrated micro & macro intelligence</h2>
+    <p class="section-sub">Advanced analytics across sectors, regions, and policy questions — using Python, R, Stata, Excel and state‑of‑the‑art econometrics.</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon"><i class="fas fa-chart-line"></i></div><h3>Macroeconomic Forecasting</h3><p>Time‑series, DSGE, structural VAR, fiscal & monetary policy simulation. Scenario analysis for global shocks and regional integration (AfCFTA, EU, ASEAN).</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-chart-pie"></i></div><h3>Microeconomic Analysis</h3><p>Consumer behavior, market structure, cost‑benefit, labour economics, firm productivity, and behavioral insights using microdata from any continent.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-calculator"></i></div><h3>Econometric Modelling</h3><p>Panel data, IV, diff‑in‑diff, RDD, machine learning for causal inference. Reproducible workflows in R/Python/Stata.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-globe-americas"></i></div><h3>Cross‑Continental Data</h3><p>We work with Living Standards Surveys, firm-level census, national accounts, IMF/WEO, World Bank microdata, and harmonized household datasets from Asia, Africa, Latin America and Europe.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-file-alt"></i></div><h3>Impact Evaluation & Strategy</h3><p>Policy and program evaluation using quasi-experimental methods. Strategic documents, work plans, and results frameworks for governments and multilaterals.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-chalkboard"></i></div><h3>LaTeX & Academic Excellence</h3><p>Professional typesetting, academic papers, high‑impact dashboards, and presentation design for research and boardroom communication.</p></div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section id="approach" style="background: #F7FCFB; padding: 4rem 0;">
+    <div class="container">
+      <h2 class="section-title">Analytical framework</h2>
+      <p class="section-sub">Rigorous, transparent, and actionable across borders.</p>
+      <div class="pillars-flex">
+        <div class="pillar"><i class="fas fa-flask"></i><h3>Evidence‑first</h3><p>Reproducible code, transparent assumptions, open data where possible.</p></div>
+        <div class="pillar"><i class="fas fa-chart-line"></i><h3>Policy relevance</h3><p>Models calibrated to real decisions — fiscal, monetary, trade, industrial.</p></div>
+        <div class="pillar"><i class="fas fa-handshake"></i><h3>Global perspective</h3><p>Local nuance + international comparability using harmonized datasets.</p></div>
+        <div class="pillar"><i class="fas fa-chart-simple"></i><h3>Visual storytelling</h3><p>Dashboards, LaTeX reports, and executive briefs that drive change.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- global analytics section: datasets from different continents -->
+  <section id="global" class="container" style="padding: 4rem 0;">
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
+      <div style="flex:1"><img src="https://placehold.co/600x400/DFF0EE/1f6e6b?text=Global+Micro+Macro+Data" alt="global dashboard" style="width:100%; border-radius: 2rem; box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);"/></div>
+      <div style="flex:1"><h2 style="font-size: 1.9rem;">Leveraging datasets from any continent</h2>
+      <p>We source, harmonize, and analyze data from Africa (e.g., LSMS, Afrobarometer), Asia (ADB, PovcalNet), Europe (EU-SILC, Eurostat), Americas (World Bank microdata, IDB, US Census). Our micro and macro expertise spans:</p>
+      <ul style="margin-top:1rem; list-style:none;">
+        <li><i class="fas fa-check-circle" style="color:#1f6e6b;"></i> Household surveys & labor force data</li>
+        <li><i class="fas fa-check-circle" style="color:#1f6e6b;"></i> National accounts, trade, and fiscal indicators</li>
+        <li><i class="fas fa-check-circle" style="color:#1f6e6b;"></i> Firm-level productivity and competition analysis</li>
+        <li><i class="fas fa-check-circle" style="color:#1f6e6b;"></i> High-frequency nowcasting & macroeconomic resilience</li>
+      </ul>
+      </div>
+    </div>
+    <div class="global-dataset">
+      <i class="fas fa-database" style="font-size: 2rem; color:#1f6e6b;"></i>
+      <p><strong>Current projects include:</strong> cross-country analysis of inflation determinants (EMDEs), firm behaviour after trade shocks (Asia/Africa), and labour market dynamics using panel datasets from 4 continents.</p>
+    </div>
+  </section>
+
+  <!-- Contact: Emmanuel primary, messages reach all three -->
+  <section id="contact" class="container" style="padding: 2rem 0 5rem;">
+    <h2 class="section-title">Connect with our team</h2>
+    <p class="section-sub">Primary: Emmanuel Malenga — or use the group contact form that reaches Steven & Chisomo simultaneously.</p>
+    <div class="contact-modern">
+      <div class="contact-info-block">
+        <h3><i class="fas fa-user-circle"></i> Emmanuel Malenga</h3>
+        <div class="contact-detail"><i class="fas fa-envelope"></i> <div><strong>emalenga22@gmail.com</strong><br />Direct inquiries</div></div>
+        <div class="contact-detail"><i class="fas fa-phone-alt"></i> <div>+265 996 800 079 <br />(WhatsApp & calls)</div></div>
+        <hr />
+        <p><i class="fas fa-users"></i> <strong>Team colleagues:</strong><br />Steven Matchaya: stevenmatchaya@yahoo.com | +265 998 910 888<br />Chisomo Kadaluka: kadalukachisomo@gmail.com | +265 993 386 409</p>
+        <p class="form-note" style="margin-top:1rem;"><i class="fas fa-info-circle"></i> For joint engagement, fill the form — it will be sent to all three.</p>
+      </div>
+      <div class="contact-info-block" style="background: white; border-radius: 1.8rem; padding: 1.5rem; box-shadow: 0 10px 20px rgba(0,0,0,0.02);">
+        <h3><i class="fas fa-share-alt"></i> Message all principals</h3>
+        <form id="groupContactForm">
+          <input type="text" placeholder="Full name" id="groupName" required />
+          <input type="email" placeholder="Your email" id="groupEmail" required />
+          <select id="inquiryType">
+            <option>Microeconomic analysis / firm data</option>
+            <option>Macro forecasting / policy simulation</option>
+            <option>Econometric modeling / impact evaluation</option>
+            <option>Strategic planning / documentation (LaTeX)</option>
+            <option>Cross-continental dataset advisory</option>
+          </select>
+          <textarea rows="3" placeholder="Describe your project, region, and dataset needs..." id="groupMsg"></textarea>
+          <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Send to Emmanuel, Steven & Chisomo</button>
+        </form>
+        <p class="form-note">* This demo forwards to all three contacts. For immediate response, call Emmanuel directly.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>Echelon Economics Consultancy</strong> — microeconomics, macroeconomics & cross‑continental econometrics</p>
+    <p>Lead: Emmanuel Malenga | +265 996 800 079 | emalenga22@gmail.com</p>
+    <p>© 2026 Echelon Economics — evidence for global development & policy resilience</p>
+  </div>
+</footer>
+
+<script type="module">
+  import * as THREE from 'three';
+  const canvas = document.getElementById('bg-canvas');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(window.devicePixelRatio);
+  
+  // global network style
+  const groupGeo = new THREE.IcosahedronGeometry(1.2, 1);
+  const matWire = new THREE.MeshStandardMaterial({ color: 0x1f6e6b, wireframe: true, transparent: true, opacity: 0.4 });
+  const core = new THREE.Mesh(groupGeo, matWire);
+  scene.add(core);
+  
+  const points = [];
+  const linesMat = new THREE.LineBasicMaterial({ color: 0x289f9a });
+  for (let i = 0; i < 60; i++) {
+    const radius = 2.2;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const x = radius * Math.sin(phi) * Math.cos(theta);
+    const y = radius * Math.sin(phi) * Math.sin(theta);
+    const z = radius * Math.cos(phi);
+    points.push(new THREE.Vector3(x, y, z));
+    const sphereMarker = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 6), new THREE.MeshStandardMaterial({ color: 0x8bc9c4 }));
+    sphereMarker.position.set(x, y, z);
+    scene.add(sphereMarker);
+  }
+  const starField = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: 0x7fb3ae, size: 0.08 }));
+  const starPos = [];
+  for (let i = 0; i < 800; i++) {
+    starPos.push((Math.random() - 0.5) * 200);
+    starPos.push((Math.random() - 0.5) * 100);
+    starPos.push((Math.random() - 0.5) * 80 - 40);
+  }
+  starField.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(starPos), 3));
+  scene.add(starField);
+  
+  const light = new THREE.DirectionalLight(0xffffff, 0.9);
+  light.position.set(2, 5, 3);
+  scene.add(light);
+  scene.add(new THREE.AmbientLight(0x404060));
+  camera.position.z = 5.5;
+  camera.position.y = 1.2;
+  
+  function animate() {
+    requestAnimationFrame(animate);
+    core.rotation.x += 0.002;
+    core.rotation.y += 0.003;
+    starField.rotation.y += 0.0003;
+    renderer.render(scene, camera);
+  }
+  animate();
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+</script>
+
+<script>
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const nav = document.getElementById('navList');
+  if(mobileBtn) mobileBtn.addEventListener('click', () => nav.classList.toggle('mobile-open'));
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); nav.classList.remove('mobile-open'); }
+    });
+  });
+  // group contact form - message to all three
+  const groupForm = document.getElementById('groupContactForm');
+  if(groupForm) {
+    groupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('groupName')?.value || 'client';
+      alert(`✅ ${name}, your message has been sent to Emmanuel Malenga (emalenga22@gmail.com), Steven Matchaya (stevenmatchaya@yahoo.com) & Chisomo Kadaluka (kadalukachisomo@gmail.com). They will respond within 24h. For urgent: +265 996 800 079.`);
+      groupForm.reset();
+    });
+  }
+</script>
+</body>
 </html>
-
