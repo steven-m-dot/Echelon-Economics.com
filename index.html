@@ -8,7 +8,7 @@
   <!-- Google Fonts + Font Awesome -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <!-- Three.js 3D Background -->
+  <!-- Three.js Core -->
   <script type="importmap">
     {
       "imports": {
@@ -29,7 +29,7 @@
       overflow-x: hidden;
       scroll-behavior: smooth;
     }
-    /* 3D canvas abstract */
+    /* Advanced 3D canvas - fullscreen, high quality */
     #bg-canvas {
       position: fixed;
       top: 0;
@@ -38,7 +38,7 @@
       height: 100%;
       z-index: -2;
       pointer-events: none;
-      opacity: 0.28;
+      display: block;
     }
     .container {
       max-width: 1280px;
@@ -273,13 +273,11 @@
       margin-bottom: 1rem;
       font-size: 0.9rem;
     }
-    .exp-item {
-      margin: 0.8rem 0;
-      padding-left: 0.5rem;
-      border-left: 3px solid #bdd9d4;
-    }
-    .exp-company {
-      font-weight: 700;
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1rem 0;
     }
     .global-dataset {
       background: #F4FBF9;
@@ -302,12 +300,6 @@
     .contact-info-block {
       flex: 1;
       min-width: 240px;
-    }
-    .contact-detail {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin: 1rem 0;
     }
     footer {
       background: #0A2629;
@@ -386,7 +378,6 @@
 </header>
 
 <main>
-  <!-- Hero without "Consult Emmanuel" CTA front, only neutral intro -->
   <section id="home" class="hero">
     <div class="container hero-grid">
       <div>
@@ -414,7 +405,6 @@
     </div>
   </section>
 
-  <!-- Services (micro, macro, econometrics, no poverty) -->
   <section id="services" class="container" style="padding: 2rem 0 3rem;">
     <h2 class="section-title">Integrated micro & macro intelligence</h2>
     <p class="section-sub">Advanced analytics across sectors and regions — using state‑of‑the‑art econometric methods.</p>
@@ -428,7 +418,6 @@
     </div>
   </section>
 
-  <!-- Approach -->
   <section id="approach" style="background: #F7FCFB; padding: 3rem 0;">
     <div class="container">
       <h2 class="section-title">Our analytical framework</h2>
@@ -442,7 +431,6 @@
     </div>
   </section>
 
-  <!-- Global datasets section -->
   <section id="global" class="container" style="padding: 3rem 0 2rem;">
     <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
       <div style="flex:1"><img src="https://placehold.co/600x400/DFF0EE/1f6e6b?text=Global+Micro+Macro+Data" alt="global analytics" style="width:100%; border-radius: 2rem; box-shadow: 0 15px 25px -12px rgba(0,0,0,0.1);"/></div>
@@ -462,13 +450,11 @@
     </div>
   </section>
 
-  <!-- TEAM section: detailed profiles of Emmanuel, Chisomo, Steven (no front consult anymore) -->
   <section id="team" style="background: #FDFEFE; padding: 3rem 0;">
     <div class="container">
       <h2 class="section-title">Meet our team</h2>
       <p class="section-sub">Quantitative economists & data scientists dedicated to evidence-based development</p>
       <div class="team-grid">
-        <!-- Emmanuel Card -->
         <div class="team-card">
           <i class="fas fa-user-tie" style="font-size: 2.2rem; color:#1F6E6B;"></i>
           <h3>Emmanuel Malenga</h3>
@@ -477,7 +463,6 @@
           <div class="contact-detail" style="margin-top:0.8rem;"><i class="fas fa-envelope"></i> emalenga22@gmail.com</div>
           <div class="contact-detail"><i class="fas fa-phone-alt"></i> +265 996 800 079</div>
         </div>
-        <!-- Chisomo Card with detailed experience -->
         <div class="team-card">
           <i class="fas fa-chart-line" style="font-size: 2.2rem; color:#1F6E6B;"></i>
           <h3>Chisomo Kadaluka</h3>
@@ -486,7 +471,6 @@
           <div class="contact-detail"><i class="fas fa-envelope"></i> kadalukachisomo@gmail.com</div>
           <div class="contact-detail"><i class="fas fa-phone-alt"></i> +265 993 386 409</div>
         </div>
-        <!-- Steven Card -->
         <div class="team-card">
           <i class="fas fa-chart-simple" style="font-size: 2.2rem; color:#1F6E6B;"></i>
           <h3>Steven Matchaya</h3>
@@ -499,7 +483,6 @@
     </div>
   </section>
 
-  <!-- Contact section (all three together) messages reach all -->
   <section id="contact" class="container" style="padding: 2rem 0 5rem;">
     <h2 class="section-title">Let’s collaborate</h2>
     <p class="section-sub">Reach out to the team — we respond within 24 hours.</p>
@@ -540,52 +523,177 @@
   </div>
 </footer>
 
-<!-- Three.js 3D background script -->
+<!-- ADVANCED THREE.JS BACKGROUND: Dynamic particle network, rotating torus knot, glowing core, interactive mouse parallax -->
 <script type="module">
   import * as THREE from 'three';
+
   const canvas = document.getElementById('bg-canvas');
   const scene = new THREE.Scene();
+  scene.background = null;
+  scene.fog = new THREE.FogExp2(0x050b12, 0.003); // subtle depth fog
+
   const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+  camera.position.set(0, 1.5, 12);
+  
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(window.devicePixelRatio);
-  
-  const coreGeo = new THREE.IcosahedronGeometry(1.3, 1);
-  const wireMat = new THREE.MeshStandardMaterial({ color: 0x1f6e6b, wireframe: true, transparent: true, opacity: 0.35 });
-  const coreMesh = new THREE.Mesh(coreGeo, wireMat);
-  scene.add(coreMesh);
-  
-  const starCount = 900;
-  const starPositions = new Float32Array(starCount * 3);
-  for (let i = 0; i < starCount; i++) {
-    starPositions[i*3] = (Math.random() - 0.5) * 200;
-    starPositions[i*3+1] = (Math.random() - 0.5) * 100;
-    starPositions[i*3+2] = (Math.random() - 0.5) * 70 - 30;
+  renderer.setClearColor(0x000000, 0);
+
+  // ---- Core Abstract Geometry: Elegant Torus Knot with emissive glow ----
+  const knotGeo = new THREE.TorusKnotGeometry(1.2, 0.28, 280, 48, 3, 4);
+  const knotMat = new THREE.MeshStandardMaterial({ 
+    color: 0x2c9e99, 
+    emissive: 0x1a6b68, 
+    emissiveIntensity: 0.45,
+    roughness: 0.3,
+    metalness: 0.7,
+    transparent: true,
+    opacity: 0.92
+  });
+  const torusKnot = new THREE.Mesh(knotGeo, knotMat);
+  scene.add(torusKnot);
+
+  // inner floating sphere (glass-like)
+  const innerSphere = new THREE.Mesh(
+    new THREE.SphereGeometry(0.65, 48, 48),
+    new THREE.MeshStandardMaterial({ color: 0x3bb3ae, roughness: 0.2, metalness: 0.1, emissive: 0x0f5c5f, emissiveIntensity: 0.2, transparent: true, opacity: 0.4 })
+  );
+  scene.add(innerSphere);
+
+  // ---- Particle System: Flowing Data Stream (econometric metaphor) ----
+  const particleCount = 2200;
+  const particlesGeometry = new THREE.BufferGeometry();
+  const positions = new Float32Array(particleCount * 3);
+  const colors = new Float32Array(particleCount * 3);
+  for (let i = 0; i < particleCount; i++) {
+    // Spherical distribution with radius between 2.5 and 5.5
+    const radius = 2.8 + Math.random() * 2.8;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    positions[i*3] = radius * Math.sin(phi) * Math.cos(theta);
+    positions[i*3+1] = radius * Math.sin(phi) * Math.sin(theta) * 0.8; // flattened vertical
+    positions[i*3+2] = radius * Math.cos(phi);
+    // color: teal to soft gold
+    const color = new THREE.Color().setHSL(0.48 + Math.random() * 0.1, 0.7, 0.55);
+    colors[i*3] = color.r;
+    colors[i*3+1] = color.g;
+    colors[i*3+2] = color.b;
   }
-  const starField = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: 0x7fb3ae, size: 0.06 }));
-  starField.geometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+  particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  const particleMat = new THREE.PointsMaterial({ size: 0.06, vertexColors: true, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending });
+  const particleSystem = new THREE.Points(particlesGeometry, particleMat);
+  scene.add(particleSystem);
+
+  // Second layer: tiny floating particles (starfield effect)
+  const starCount = 1800;
+  const starPos = new Float32Array(starCount * 3);
+  for (let i = 0; i < starCount; i++) {
+    starPos[i*3] = (Math.random() - 0.5) * 45;
+    starPos[i*3+1] = (Math.random() - 0.5) * 25;
+    starPos[i*3+2] = (Math.random() - 0.5) * 35 - 15;
+  }
+  const starFieldGeo = new THREE.BufferGeometry();
+  starFieldGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  const starFieldMat = new THREE.PointsMaterial({ color: 0x8fcbc6, size: 0.045, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending });
+  const starField = new THREE.Points(starFieldGeo, starFieldMat);
   scene.add(starField);
-  
-  const light = new THREE.DirectionalLight(0xffffff, 0.8);
-  light.position.set(2, 3, 4);
-  scene.add(light);
-  scene.add(new THREE.AmbientLight(0x404060));
-  camera.position.z = 5.8;
-  camera.position.y = 1.2;
-  
+
+  // ---- Dynamic connecting lines (network graph feel) ----
+  const lineVertices = [];
+  const lineCount = 380;
+  const linePositions = [];
+  for (let i = 0; i < lineCount; i++) {
+    const start = new THREE.Vector3(
+      (Math.random() - 0.5) * 6,
+      (Math.random() - 0.5) * 4,
+      (Math.random() - 0.5) * 5 - 2
+    );
+    const end = new THREE.Vector3(
+      (Math.random() - 0.5) * 6,
+      (Math.random() - 0.5) * 4,
+      (Math.random() - 0.5) * 5 - 2
+    );
+    lineVertices.push(start, end);
+    linePositions.push(start.x, start.y, start.z, end.x, end.y, end.z);
+  }
+  const lineGeo = new THREE.BufferGeometry();
+  lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(linePositions), 3));
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x3f9792, transparent: true, opacity: 0.2 });
+  const lineNetwork = new THREE.LineSegments(lineGeo, lineMat);
+  scene.add(lineNetwork);
+
+  // Add subtle glowing ring around the core
+  const ringGeo = new THREE.TorusGeometry(1.55, 0.03, 64, 300);
+  const ringMat = new THREE.MeshStandardMaterial({ color: 0x57c7c2, emissive: 0x1a6b68, emissiveIntensity: 0.8 });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  scene.add(ring);
+
+  // Lights
+  const mainLight = new THREE.DirectionalLight(0xffffff, 1.2);
+  mainLight.position.set(3, 5, 4);
+  scene.add(mainLight);
+  const fillLight = new THREE.PointLight(0x2c9e99, 0.5);
+  fillLight.position.set(-2, 1, 3);
+  scene.add(fillLight);
+  const backLight = new THREE.PointLight(0x4fb3ae, 0.4);
+  backLight.position.set(0, 2, -4);
+  scene.add(backLight);
+  scene.add(new THREE.AmbientLight(0x2a3a3a, 0.45));
+
+  // Mouse interaction for gentle parallax rotation
+  let mouseX = 0, mouseY = 0;
+  let targetRotationX = 0, targetRotationY = 0;
+  window.addEventListener('mousemove', (event) => {
+    mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+    mouseY = (event.clientY / window.innerHeight) * 2 - 1;
+    targetRotationY = mouseX * 0.3;
+    targetRotationX = mouseY * 0.2;
+  });
+
+  // Animation loop with smooth lerp
+  let time = 0;
   function animate() {
     requestAnimationFrame(animate);
-    coreMesh.rotation.x += 0.002;
-    coreMesh.rotation.y += 0.003;
-    starField.rotation.y += 0.0003;
+    time += 0.008;
+    
+    // Smooth camera rotation based on mouse (subtle and premium)
+    camera.position.x += (targetRotationY * 1.2 - camera.position.x) * 0.05;
+    camera.position.y += (-targetRotationX * 0.8 - camera.position.y) * 0.05;
+    camera.lookAt(0, 0, 0);
+    
+    // Rotate core elements
+    torusKnot.rotation.x += 0.003;
+    torusKnot.rotation.y += 0.005;
+    torusKnot.rotation.z += 0.002;
+    innerSphere.rotation.x = torusKnot.rotation.x * 0.5;
+    innerSphere.rotation.y = torusKnot.rotation.y * 0.7;
+    ring.rotation.z += 0.002;
+    ring.rotation.x = Math.sin(time * 0.3) * 0.1;
+    
+    // Particle system rotation and subtle pulsation
+    particleSystem.rotation.y += 0.0008;
+    particleSystem.rotation.x = Math.sin(time * 0.2) * 0.1;
+    starField.rotation.y -= 0.0003;
+    starField.rotation.x += 0.0002;
+    lineNetwork.rotation.y += 0.0005;
+    
+    // Dynamic color shift intensity based on time (gentle)
+    const hue = 0.5 + Math.sin(time * 0.2) * 0.03;
+    knotMat.emissiveIntensity = 0.45 + Math.sin(time * 1.2) * 0.08;
+    ringMat.emissiveIntensity = 0.7 + Math.sin(time * 1.5) * 0.2;
+    
     renderer.render(scene, camera);
   }
   animate();
-  window.addEventListener('resize', () => {
+
+  window.addEventListener('resize', onWindowResize, false);
+  function onWindowResize() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
-  });
+  }
 </script>
 
 <script>
