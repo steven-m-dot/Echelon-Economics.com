@@ -1,142 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#08111f" />
-  <title>Echelon Economics | Applied Economic Intelligence</title>
-  <meta name="description" content="Evidence-led economic research, forecasting, econometric modelling, and policy advisory from Echelon Economics." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1f33">
+  <title>Echelon Economics | Economic Research &amp; Advisory</title>
+  <meta name="description" content="Independent economic research, forecasting, econometric modelling and policy advisory for organisations making complex decisions.">
+  <meta property="og:title" content="Echelon Economics">
+  <meta property="og:description" content="Rigorous evidence for better decisions.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
     <div class="container nav-wrap">
       <a class="brand" href="#top" aria-label="Echelon Economics home">
-        <span class="brand-mark">EE</span>
-        <span><strong>Echelon Economics</strong><small>Applied economic intelligence</small></span>
+        <span class="brand-mark" aria-hidden="true">EE</span>
+        <span class="brand-name"><strong>Echelon Economics</strong><small>Research &amp; advisory</small></span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation">
         <span></span><span></span><span></span>
       </button>
-      <nav aria-label="Main navigation">
+      <nav aria-label="Primary navigation">
         <ul class="nav-list" id="nav-menu">
           <li><a href="#services">Services</a></li>
-          <li><a href="#approach">Approach</a></li>
-          <li><a href="#data">Data</a></li>
+          <li><a href="#approach">Our approach</a></li>
+          <li><a href="#insights">Expertise</a></li>
           <li><a href="#team">Team</a></li>
-          <li><a class="nav-cta" href="#contact">Start a project</a></li>
+          <li><a class="nav-cta" href="#contact">Discuss a project</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
     <section class="hero">
-      <div class="hero-grid container">
-        <div class="hero-copy">
-          <div class="eyebrow"><span></span> Global research &amp; policy advisory</div>
-          <h1>Decisions backed by <em>rigorous economics.</em></h1>
-          <p class="hero-lede">We translate complex data into clear forecasts, defensible models, and practical policy decisions for organisations across Africa and global markets.</p>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span></span> Independent economic advisory</p>
+          <h1>Clear evidence for <em>critical decisions.</em></h1>
+          <p class="hero-lede">We combine economic theory, advanced analytics and sector knowledge to turn complex evidence into practical guidance.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#contact">Discuss an assignment <span>→</span></a>
-            <a class="button secondary" href="#services">Explore our services</a>
+            <a class="button button-primary" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#services">Explore our services</a>
           </div>
-          <div class="proof-row" aria-label="Areas of expertise">
-            <div><strong>4</strong><span>Continents</span></div>
-            <div><strong>30+</strong><span>Econometric methods</span></div>
-            <div><strong>24h</strong><span>Response target</span></div>
-          </div>
+          <ul class="hero-principles" aria-label="Our principles">
+            <li><strong>Evidence-led</strong><span>Transparent methods</span></li>
+            <li><strong>Decision-focused</strong><span>Practical outcomes</span></li>
+            <li><strong>Globally informed</strong><span>Local context</span></li>
+          </ul>
         </div>
 
-        <div class="hero-visual" aria-label="Economic analysis overview">
-          <div class="signal-card">
-            <div class="signal-header"><span>Macroeconomic outlook</span><span class="live"><i></i> Live model</span></div>
+        <div class="hero-visual reveal" aria-label="Economic outlook dashboard">
+          <div class="dashboard-card">
+            <div class="dashboard-head">
+              <div><small>Client briefing</small><strong>Economic outlook</strong></div>
+              <span class="status"><i></i> Analysis ready</span>
+            </div>
             <div class="chart" aria-hidden="true">
-              <div class="chart-grid"></div>
-              <svg viewBox="0 0 520 220" role="img">
-                <defs>
-                  <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe7c2" stop-opacity=".32"/><stop offset="1" stop-color="#6fe7c2" stop-opacity="0"/></linearGradient>
-                </defs>
-                <path d="M0 176 C55 168 72 148 118 152 C167 156 176 112 224 118 C268 124 282 85 329 92 C373 99 398 54 438 63 C470 70 492 38 520 32 L520 220 L0 220 Z" fill="url(#area)"/>
-                <path d="M0 176 C55 168 72 148 118 152 C167 156 176 112 224 118 C268 124 282 85 329 92 C373 99 398 54 438 63 C470 70 492 38 520 32" fill="none" stroke="#78e2c1" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="438" cy="63" r="7" fill="#08111f" stroke="#78e2c1" stroke-width="4"/>
+              <div class="chart-y"><span>High</span><span>Base</span><span>Low</span></div>
+              <svg viewBox="0 0 560 260" role="img">
+                <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#73c9ad" stop-opacity=".42"/><stop offset="1" stop-color="#73c9ad" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 205 C55 196 73 174 118 180 C165 186 176 138 224 145 C274 152 292 108 336 116 C383 124 407 72 455 82 C498 91 524 48 560 42 L560 260 L0 260 Z" fill="url(#area)"/>
+                <path d="M0 205 C55 196 73 174 118 180 C165 186 176 138 224 145 C274 152 292 108 336 116 C383 124 407 72 455 82 C498 91 524 48 560 42" fill="none" stroke="#73c9ad" stroke-width="4"/>
+                <circle cx="455" cy="82" r="7" fill="#0b1f33" stroke="#73c9ad" stroke-width="4"/>
               </svg>
             </div>
-            <div class="model-row"><span>Forecast confidence</span><strong>92.4%</strong></div>
+            <div class="dashboard-foot"><span>Scenario range</span><strong>Balanced baseline</strong></div>
           </div>
-          <div class="floating-card top"><span>+2.8%</span><small>Regional growth</small></div>
-          <div class="floating-card bottom"><span>III / IV</span><small>Policy horizon</small></div>
+          <div class="floating-stat stat-one"><strong>Model</strong><span>Scenario analysis</span></div>
+          <div class="floating-stat stat-two"><strong>Evidence</strong><span>Policy insight</span></div>
         </div>
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Methods and tools">
-      <div class="container"><span>Quantitative discipline</span><b>R</b><b>Python</b><b>Stata</b><b>LaTeX</b><b>Panel data</b><b>Causal inference</b></div>
+    <section class="capabilities-strip" aria-label="Core capabilities">
+      <div class="container strip-grid">
+        <span>Core capabilities</span>
+        <p>Economic research</p><p>Forecasting</p><p>Econometrics</p><p>Impact evaluation</p><p>Policy advisory</p>
+      </div>
     </section>
 
     <section class="section" id="services">
       <div class="container">
-        <div class="section-heading">
-          <div><div class="kicker">01 / Capabilities</div><h2>Economics expertise,<br/><em>end to end.</em></h2></div>
-          <p>From the first research question to the final policy recommendation, we combine statistical precision with practical context.</p>
+        <div class="section-heading reveal">
+          <div><p class="kicker">01 / Services</p><h2>Expertise across the <em>decision lifecycle.</em></h2></div>
+          <p>We support organisations from the initial question through analysis, interpretation and implementation.</p>
         </div>
         <div class="service-grid">
-          <article class="service-card featured"><span class="number">01</span><div class="service-icon">↗</div><h3>Macroeconomic forecasting</h3><p>Scenario analysis, time-series modelling, DSGE and structural VAR work for resilient strategy.</p><ul><li>Growth &amp; inflation outlooks</li><li>Fiscal &amp; monetary analysis</li></ul></article>
-          <article class="service-card"><span class="number">02</span><div class="service-icon">◫</div><h3>Microeconomic analysis</h3><p>Evidence on firm behaviour, consumer choices, competition, labour markets, and market design.</p><ul><li>Cost-benefit analysis</li><li>Labour market research</li></ul></article>
-          <article class="service-card"><span class="number">03</span><div class="service-icon">∑</div><h3>Econometric modelling</h3><p>Transparent causal designs built for robust interpretation and decision-ready reporting.</p><ul><li>Panel, IV and RDD</li><li>Difference-in-difference</li></ul></article>
-          <article class="service-card"><span class="number">04</span><div class="service-icon">◎</div><h3>Impact evaluation</h3><p>Rigorous assessment of policy and programme outcomes, implementation, and value for money.</p><ul><li>Theory of change</li><li>Results measurement</li></ul></article>
+          <article class="service-card reveal"><span class="number">01</span><div class="service-symbol">↗</div><h3>Macroeconomic forecasting</h3><p>Scenario analysis and time-series modelling to understand growth, inflation, investment and policy risk.</p><a href="#contact">Discuss forecasting <span>→</span></a></article>
+          <article class="service-card reveal"><span class="number">02</span><div class="service-symbol">◫</div><h3>Microeconomic analysis</h3><p>Market, firm and household analysis that explains incentives, behaviour and the distribution of outcomes.</p><a href="#contact">Discuss analysis <span>→</span></a></article>
+          <article class="service-card reveal"><span class="number">03</span><div class="service-symbol">∑</div><h3>Econometric modelling</h3><p>Rigorous, transparent methods for estimating relationships and quantifying uncertainty in complex data.</p><a href="#contact">Discuss modelling <span>→</span></a></article>
+          <article class="service-card reveal"><span class="number">04</span><div class="service-symbol">◎</div><h3>Impact evaluation</h3><p>Credible assessment of policy and programme outcomes, including design, measurement and implementation.</p><a href="#contact">Discuss evaluation <span>→</span></a></article>
         </div>
       </div>
     </section>
 
     <section class="section approach" id="approach">
       <div class="container approach-grid">
-        <div class="approach-copy">
-          <div class="kicker">02 / Our approach</div><h2>Rigor without<br/><em>the opacity.</em></h2><p>Every engagement follows a clear analytical framework: define the decision, test the evidence, make the uncertainty visible, and deliver recommendations that can be acted on.</p>
+        <div class="approach-copy reveal">
+          <p class="kicker">02 / Our approach</p><h2>Rigorous analysis.<br><em>Plain-language insight.</em></h2>
+          <p>Our work is built around the decision to be made. We state assumptions, test alternatives and communicate both confidence and limitations.</p>
           <a class="text-link" href="#contact">Plan a consultation <span>→</span></a>
         </div>
-        <div class="steps">
-          <div class="step"><span>01</span><div><h3>Frame</h3><p>Clarify the question, decision context, and assumptions.</p></div></div>
-          <div class="step"><span>02</span><div><h3>Evidence</h3><p>Source, clean, harmonise, and interrogate the relevant data.</p></div></div>
-          <div class="step"><span>03</span><div><h3>Model</h3><p>Apply transparent methods designed around the policy problem.</p></div></div>
-          <div class="step"><span>04</span><div><h3>Translate</h3><p>Convert findings into concise, implementable recommendations.</p></div></div>
-        </div>
+        <ol class="steps reveal">
+          <li><span>01</span><div><h3>Frame</h3><p>Define the question, context and decision criteria.</p></div></li>
+          <li><span>02</span><div><h3>Build evidence</h3><p>Source, validate and interrogate relevant data.</p></div></li>
+          <li><span>03</span><div><h3>Analyse</h3><p>Select transparent methods suited to the problem.</p></div></li>
+          <li><span>04</span><div><h3>Translate</h3><p>Turn findings into concise, actionable recommendations.</p></div></li>
+        </ol>
       </div>
     </section>
 
-    <section class="section data" id="data">
-      <div class="container data-grid">
-        <div class="globe-panel"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="globe-core">AFR <span>•</span> EUR <span>•</span> ASIA <span>•</span> AM</div></div>
-        <div class="data-copy"><div class="kicker">03 / Global data</div><h2>Local context.<br/><em>International range.</em></h2><p>We work with household surveys, national accounts, firm censuses, trade statistics, and high-frequency indicators from Africa, Asia, Europe, and the Americas.</p><div class="data-points"><span>LSMS &amp; Afrobarometer</span><span>World Bank &amp; IMF</span><span>Eurostat &amp; EU-SILC</span><span>ADB &amp; IDB</span></div></div>
+    <section class="section insight" id="insights">
+      <div class="container insight-grid">
+        <div class="insight-panel reveal" aria-label="Areas of expertise">
+          <div class="globe"><span class="globe-ring ring-a"></span><span class="globe-ring ring-b"></span><div class="globe-core">EVIDENCE<br><strong>→ ACTION</strong></div></div>
+        </div>
+        <div class="insight-copy reveal"><p class="kicker">03 / Areas of expertise</p><h2>Local context.<br><em>International perspective.</em></h2><p>We work across public policy, development economics, trade, labour markets, investment and sustainable growth—connecting robust analysis to the realities of implementation.</p><ul><li>Public policy &amp; regulation</li><li>Development &amp; sustainability</li><li>Trade &amp; investment</li><li>Labour &amp; social outcomes</li></ul></div>
       </div>
     </section>
 
     <section class="section team" id="team">
-      <div class="container"><div class="section-heading"><div><div class="kicker">04 / The team</div><h2>Economists for the<br/><em>real world.</em></h2></div><p>A multidisciplinary team of economists, econometricians, and policy researchers.</p></div>
+      <div class="container">
+        <div class="section-heading reveal"><div><p class="kicker">04 / The team</p><h2>Specialists for <em>complex questions.</em></h2></div><p>Our multidisciplinary team brings together economic theory, quantitative methods and applied policy experience.</p></div>
         <div class="team-grid">
-          <article class="person"><div class="avatar em">EM</div><h3>Emmanuel Malenga</h3><p class="role">Principal Economist</p><p>Applied econometrics, statistics, and sustainable development policy.</p><a href="mailto:emalenga22@gmail.com">emalenga22@gmail.com</a></article>
-          <article class="person"><div class="avatar ck">CK</div><h3>Chisomo Kadaluka</h3><p class="role">Investment Associate &amp; Research Economist</p><p>Quantitative analysis for investment decisions and development challenges.</p><a href="mailto:kadalukachisomo@gmail.com">kadalukachisomo@gmail.com</a></article>
-          <article class="person"><div class="avatar sm">SM</div><h3>Steven Matchaya</h3><p class="role">Senior Econometrician</p><p>Applied econometrics, labour economics, and growth in developing nations.</p><a href="mailto:stevenmatchaya@yahoo.com">stevenmatchaya@yahoo.com</a></article>
+          <article class="person reveal"><div class="avatar">EM</div><h3>Emmanuel Malenga</h3><p class="role">Principal Economist</p><p>Applied econometrics, statistics and sustainable development policy.</p></article>
+          <article class="person reveal"><div class="avatar">CK</div><h3>Chisomo Kadaluka</h3><p class="role">Investment Associate &amp; Research Economist</p><p>Quantitative analysis for investment, strategy and market research.</p></article>
+          <article class="person reveal"><div class="avatar">SM</div><h3>Steven Matchaya</h3><p class="role">Senior Econometrician</p><p>Applied econometrics, labour economics and development growth.</p></article>
         </div>
       </div>
     </section>
 
     <section class="contact" id="contact">
-      <div class="container contact-grid"><div><div class="kicker">05 / Contact</div><h2>Have a complex<br/><em>economic question?</em></h2><p>Tell us what decision you need to make. We’ll identify the right evidence and method.</p><div class="location">Lilongwe, Malawi <span>•</span> Available worldwide</div></div>
-        <form class="contact-form" id="contact-form">
-          <div class="field-row"><label><span>Name</span><input name="name" type="text" required placeholder="Your name" /></label><label><span>Email</span><input name="email" type="email" required placeholder="you@company.com" /></label></div>
-          <label><span>Area of interest</span><select name="interest"><option>Macroeconomic forecasting</option><option>Microeconomic analysis</option><option>Econometric modelling</option><option>Impact evaluation</option><option>Cross-country data advisory</option></select></label>
-          <label><span>Project details</span><textarea name="message" required rows="4" placeholder="What are you investigating or trying to decide?"></textarea></label>
-          <button class="button primary" type="submit">Send enquiry <span>→</span></button><small id="form-status" role="status"></small>
+      <div class="container contact-grid">
+        <div class="contact-copy reveal"><p class="kicker">05 / Contact</p><h2>What decision do you need<br><em>to make?</em></h2><p>Tell us about the issue, the evidence you have and the outcome you are seeking. We will respond with a clear next step.</p><p class="response-note">Confidential initial enquiries are welcome.</p></div>
+        <form class="contact-form reveal" id="contact-form">
+          <div class="field-row"><label><span>Name</span><input name="name" type="text" required autocomplete="name" placeholder="Your name"></label><label><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@organisation.com"></label></div>
+          <label><span>Area of interest</span><select name="interest"><option>Macroeconomic forecasting</option><option>Microeconomic analysis</option><option>Econometric modelling</option><option>Impact evaluation</option><option>Policy advisory</option><option>Other</option></select></label>
+          <label><span>Project details</span><textarea name="message" required rows="5" placeholder="Briefly describe the question or decision you are facing"></textarea></label>
+          <button class="button button-primary" type="submit">Send enquiry <span aria-hidden="true">→</span></button>
+          <p id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer><div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">EE</span><span><strong>Echelon Economics</strong><small>Evidence for better decisions</small></span></a><p>© <span id="year"></span> Echelon Economics Consultancy</p></div></footer>
+  <footer>
+    <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">EE</span><span class="brand-name"><strong>Echelon Economics</strong><small>Evidence for better decisions</small></span></a><p>© <span id="year"></span> Echelon Economics</p><a href="#top" class="back-top">Back to top ↑</a></div>
+  </footer>
   <script src="script.js"></script>
 </body>
 </html>
